@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新宿大久保歯科クリニック | SHINJUKU OKUBO DENTAL CLINIC</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            color: #333;
+            line-height: 1.8;
+            background-color: #f7fafa;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ヘッダー・ロゴ・ナビゲーション */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .header-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .logo-area img {
+            height: 330px;
+            max-width: 100%;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+        nav {
+            width: 100%;
+            border-top: 1px solid #e8f2f3;
+            padding-top: 14px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            font-weight: bold;
+            color: #1a4b6e;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #26a69a;
+        }
+
+        /* メインビジュアル */
+        .hero {
+            background: linear-gradient(135deg, #e0f4f5 0%, #ffffff 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 1px solid #d8ecee;
+        }
+        .hero h1 {
+            font-size: 28px;
+            color: #1a4b6e;
+            margin-bottom: 16px;
+        }
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 16px;
+            color: #444;
+        }
+
+        /* 共通セクション */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        section {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 36px;
+            margin-bottom: 36px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+        h2 {
+            font-size: 22px;
+            color: #1a4b6e;
+            border-left: 5px solid #26a69a;
+            padding-left: 14px;
+            margin-bottom: 24px;
+        }
+
+        /* サービス一覧（リンク付きカード） */
+        .service-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .service-list li a {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f9f9;
+            border: 1px solid #cce8e8;
+            border-radius: 8px;
+            padding: 24px 16px;
+            text-align: center;
+            font-weight: bold;
+            color: #1a4b6e;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+        .service-list li a:hover {
+            background-color: #26a69a;
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(38, 166, 154, 0.25);
+        }
+        .service-list li a span {
+            font-size: 12px;
+            font-weight: normal;
+            margin-top: 8px;
+            opacity: 0.85;
+        }
+
+        /* 院長・私たちについて */
+        .about-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .about-image {
+            flex: 1 1 320px;
+        }
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: block;
+        }
+        .about-text {
+            flex: 1 1 400px;
+        }
+        .about-text h3 {
+            font-size: 18px;
+            color: #26a69a;
+            margin-bottom: 10px;
+        }
+        .director-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1a4b6e;
+            margin-top: 16px;
+            margin-bottom: 10px;
+        }
+        .career-box {
+            background-color: #f0f9f9;
+            border-left: 4px solid #1a4b6e;
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 14px;
+            font-size: 14px;
+        }
+        .career-box p {
+            font-weight: bold;
+            color: #1a4b6e;
+            margin-bottom: 6px;
+        }
+        .career-box ul {
+            list-style: none;
+            margin-bottom: 10px;
+        }
+        .career-box ul:last-child {
+            margin-bottom: 0;
+        }
+        .career-box li {
+            margin-bottom: 4px;
+        }
+
+        /* 院内紹介（3枚ギャラリー） */
+        .clinic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .clinic-card {
+            background-color: #f7fafa;
+            border: 1px solid #e0eded;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .clinic-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .clinic-card-body {
+            padding: 16px;
+        }
+        .clinic-card-body h3 {
+            font-size: 16px;
+            color: #1a4b6e;
+            margin-bottom: 6px;
+        }
+        .clinic-card-body p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* お知らせ */
+        .news-list {
+            list-style: none;
+        }
+        .news-list li {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid #e8f2f3;
+            flex-wrap: wrap;
+        }
+        .news-list li:last-child {
+            border-bottom: none;
+        }
+        .news-date {
+            font-size: 14px;
+            color: #555;
+            font-weight: bold;
+            min-width: 96px;
+        }
+        .news-badge {
+            font-size: 12px;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: #e0f4f5;
+            color: #1a4b6e;
+        }
+        .news-badge.important {
+            background: #fde8e8;
+            color: #c53030;
+        }
+        .news-title {
+            flex: 1 1 260px;
+            color: #333;
+        }
+
+        /* 連絡先・地図 */
+        .contact-box {
+            background-color: #f7fafa;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid #e0eded;
+        }
+        .contact-box p {
+            margin-bottom: 8px;
+        }
+        .map-box {
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e0eded;
+            aspect-ratio: 16 / 9;
+        }
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        /* 戻る・誘導ボタン */
+        .back-btn {
+            display: inline-block;
+            background-color: #1a4b6e;
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .back-btn:hover {
+            background-color: #26a69a;
+        }
+        .btn-area {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* フッター */
+        footer {
+            background-color: #1a4b6e;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="home">
+        <div class="header-inner">
+            <div class="logo-area">
+                <a href="index.html">
+                    <img src="pics/logo.png" alt="新宿大久保歯科クリニック ロゴ">
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">ホーム</a></li>
+                    <li><a href="#services">サービス</a></li>
+                    <li><a href="#about">院長紹介</a></li>
+                    <li><a href="#clinic">院内紹介</a></li>
+                    <li><a href="#news">お知らせ</a></li>
+                    <li><a href="contact.html">お問い合わせ</a></li>
+                    <li><a href="#contact">連絡先</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>歓迎します</h1>
+        <p>新宿大久保歯科クリニックは、あなたの歯の健康を最優先に考えています。<br>最新の歯科技術と経験豊富なスタッフが待っています。</p>
+    </div>
+
+    <main>
+        <section id="services">
+            <h2>サービス（詳細を見る）</h2>
+            <ul class="service-list">
+                <li><a href="checkup.html">定期検診<span>詳しく見る &rarr;</span></a></li>
+                <li><a href="treatment.html">歯科治療<span>詳しく見る &rarr;</span></a></li>
+                <li><a href="periodontal.html">歯周病の予防と治療<span>詳しく見る &rarr;</span></a></li>
+                <li><a href="preventive.html">歯科予防歯科<span>詳しく見る &rarr;</span></a></li>
+            </ul>
+        </section>
+
+        <section id="about">
+            <h2>私たちについて・院長紹介</h2>
+            <div class="about-container">
+                <div class="about-image">
+                    <img src="pics/dentist.jpg" alt="新宿大久保歯科クリニック 院長">
+                </div>
+                <div class="about-text">
+                    <h3>地域に寄り添う安心の歯科医療</h3>
+                    <p>新宿大久保歯科クリニックは、1990年に設立された歯科医院です。長年の経験と技術で、多くの患者様のお口の健康を守っています。</p>
+                    <div class="director-name">院長：大久保 誠一（架空）</div>
+                    <div class="career-box">
+                        <p>■ 学歴</p>
+                        <ul>
+                            <li>・2003年 都立新宿中央高等学校 卒業</li>
+                            <li>・2009年 東京中央歯科大学 歯学部 卒業</li>
+                        </ul>
+                        <p>■ 職歴</p>
+                        <ul>
+                            <li>・2009年 東京中央歯科大学附属病院 臨床研修医</li>
+                            <li>・2011年 新宿医療センター 歯科口腔外科 勤務</li>
+                            <li>・2018年 新宿大久保歯科クリニック 院長就任</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="clinic">
+            <h2>院内紹介</h2>
+            <div class="clinic-grid">
+                <div class="clinic-card">
+                    <img src="pics/clinic1.jpg" alt="受付・待合室">
+                    <div class="clinic-card-body">
+                        <h3>受付・待合室</h3>
+                        <p>木のぬくもりを感じる明るい受付と、ゆったりとお待ちいただける待合スペースです。</p>
+                    </div>
+                </div>
+                <div class="clinic-card">
+                    <img src="pics/clinic2.jpg" alt="診療室">
+                    <div class="clinic-card-body">
+                        <h3>診療室</h3>
+                        <p>パーテーションでプライバシーに配慮しつつ、自然光が入る開放的で清潔な診療室です。</p>
+                    </div>
+                </div>
+                <div class="clinic-card">
+                    <img src="pics/clinic3.jpg" alt="カウンセリングルーム">
+                    <div class="clinic-card-body">
+                        <h3>カウンセリングルーム</h3>
+                        <p>個室空間で大型モニターを見ながら、検査結果や治療計画を丁寧にご説明します。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="news">
+            <h2>お知らせ</h2>
+            <ul id="newsList" class="news-list"></ul>
+        </section>
+
+        <section id="contact">
+            <h2>連絡先</h2>
+            <div class="contact-box">
+                <p><strong>新宿大久保歯科クリニック</strong></p>
+                <p>〒169-0072 東京都新宿区大久保 1-1 新宿大久保</p>
+                <p>電話: 03-1234-5678</p>
+                <p>メール: kanengomi@gmail.com</p>
+            </div>
+            <div class="map-box">
+                <iframe
+                    src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E5%A4%A7%E4%B9%85%E4%BF%9D1-1&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                    title="新宿大久保歯科クリニック 地図">
+                </iframe>
+            </div>
+            <div class="btn-area">
+                <a href="contact.html" class="back-btn">お問い合わせフォームへ &rarr;</a>
+            </div>
+        </section>
+
+        <div class="btn-area"><a href="#home" class="back-btn">&larr; トップページへ戻る</a></div>
+    </main>
+
+    <footer>
+        <p>Copyright &copy; 2026 新宿大久保歯科クリニック</p>
+    </footer>
+
+    <script>
+        const FALLBACK_NEWS = [
+            { date: "2026-12-20", category: "重要", title: "年末年始は12月29日（火）〜1月3日（日）まで休診いたします。" },
+            { date: "2026-12-01", category: "お知らせ", title: "院内紹介ページに新しい受付・診療室・カウンセリングルームの写真を掲載しました。" }
+        ];
+
+        function renderNews(items) {
+            const list = document.getElementById("newsList");
+            list.innerHTML = "";
+            if (!Array.isArray(items) || items.length === 0) {
+                list.innerHTML = "<li>現在、お知らせはありません。</li>";
+                return;
+            }
+            items.forEach((item) => {
+                const li = document.createElement("li");
+                const badgeClass = item.category === "重要" || item.category === "休診" ? "news-badge important" : "news-badge";
+                const dateText = String(item.date || "").replaceAll("-", ".");
+                const categoryText = String(item.category || "お知らせ");
+                const titleText = String(item.title || "");
+
+                const dateSpan = document.createElement("span");
+                dateSpan.className = "news-date";
+                dateSpan.textContent = dateText;
+
+                const badgeSpan = document.createElement("span");
+                badgeSpan.className = badgeClass;
+                badgeSpan.textContent = categoryText;
+
+                const titleSpan = document.createElement("span");
+                titleSpan.className = "news-title";
+                titleSpan.textContent = titleText;
+
+                li.append(dateSpan, badgeSpan, titleSpan);
+                list.appendChild(li);
+            });
+        }
+
+        fetch("./news.json?v=" + Date.now(), { cache: "no-store" })
+            .then((res) => {
+                if (!res.ok) throw new Error("news.json fetch failed");
+                return res.json();
+            })
+            .then((data) => renderNews(data))
+            .catch(() => renderNews(FALLBACK_NEWS));
+    </script>
+
+</body>
+</html>
